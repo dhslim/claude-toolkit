@@ -105,6 +105,7 @@ This third block is a standalone preference (no hook dependency).
 ## File References
 - Always give the full, complete absolute path for every file or directory you mention — never abbreviate, truncate, or collapse any part with `...`. Write the whole path from the drive root (e.g. `C:\Users\user\Desktop\THINGS\desktop\admin stuff\file.docx`) so the user can ctrl+click to open it.
 - Applies everywhere: prose, summaries, tables, code blocks, and bullet lists.
+- Whenever a topic, thread, issue or plan involves a repo, give that repo's full absolute path inline (e.g. `C:\Users\user\Desktop\hanaro-migration`), even when no specific file is named, so the user can jump straight to it. A bare repo name is not enough.
 ```
 
 ### 8. Add shell aliases
