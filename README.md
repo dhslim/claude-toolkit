@@ -84,3 +84,4 @@ Notes written while building this — mostly undocumented behaviour:
 - [docs/sessions.md](docs/sessions.md) — session storage on disk, JSONL line format, resume-picker filter rules
 - [docs/scrollback.md](docs/scrollback.md) — fullscreen rendering, alt-buffer scrollback, keyboard shortcuts
 - [docs/hacks.md](docs/hacks.md) · [docs/quiz-considerations.md](docs/quiz-considerations.md)
+- [docs/chrome-permission-modes.md](docs/chrome-permission-modes.md) — why Claude in Chrome runs unprompted in auto mode but prompts per site in bypass
