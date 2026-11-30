@@ -93,6 +93,8 @@ def main() -> None:
     ap.add_argument("--days", type=int, default=14, help="look back this many days (default 14)")
     ap.add_argument("--max-chars", type=int, default=30000, help="total output cap (default 30000)")
     args = ap.parse_args()
+    # a huge --days overflows datetime arithmetic; ten years covers all history
+    args.days = max(0, min(args.days, 3650))
 
     terms = [t.casefold() for t in args.terms if t.strip()]
     since_utc = datetime.now(timezone.utc) - timedelta(days=args.days)

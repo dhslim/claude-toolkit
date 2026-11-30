@@ -6,7 +6,8 @@ page at / and JSON at /api/{search|semantic|hybrid}. Same SQL the CLI uses, so a
 here returns the same hits as `python claude_history.py hybrid "..."`.
 
 Run (local):
-  .venv/Scripts/python.exe -m uvicorn claude_search_web:app --host 127.0.0.1 --port 8800
+  .venv/Scripts/python.exe -m uvicorn claude_search_web:app --host 127.0.0.1 --port 8800   (Windows)
+  .venv/bin/python -m uvicorn claude_search_web:app --host 127.0.0.1 --port 8800          (macOS / Linux)
 Then open http://127.0.0.1:8800
 
 DEPLOY NOTE: this binds to localhost only. Public access goes through Cloudflare

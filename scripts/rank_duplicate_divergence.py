@@ -8,10 +8,12 @@ tool_result or attachment uuid is not content worth keeping a 10 MB document for
 Output is sorted by that cost, so the cut line is a judgement about a number
 rather than a guess about a shape.
 """
+import re
 import sys
 from collections import defaultdict
+from pathlib import Path
 
-sys.path.insert(0, r'C:/Users/user/Desktop/claude-toolkit')
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from _shared import get_db          # noqa: E402
 from bson import json_util          # noqa: E402
 
@@ -62,7 +64,7 @@ for (start, project), docs in dupes.items():
             'mb': len(json_util.dumps(d).encode('utf-8')) / MB,
             'msgs': len(d.get('messages') or []),
             'synced': str(d.get('last_synced_at_kst'))[:10],
-            'proj': str(project).split('\\')[-1][:26],
+            'proj': re.split(r'[\\/]', str(project))[-1][:26],
             'group': start,
         })
 

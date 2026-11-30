@@ -11,7 +11,8 @@ idempotent ON CONFLICT upserts.
 
 Setup
   1. install the driver into the repo venv:
-       .venv/Scripts/pip install "psycopg[binary]"
+       .venv/Scripts/pip install "psycopg[binary]"     (Windows)
+       .venv/bin/pip install "psycopg[binary]"         (macOS / Linux)
   2. .env:  DATABASE_URL=postgresql://USER:PASS@EP.neon.tech/DB?sslmode=require
   3. python claude_history.py init-db                    # create tables
   4. python claude_history.py import conversations.json  # load your export
@@ -47,7 +48,7 @@ def _connect():
     try:
         import psycopg
     except ImportError:
-        sys.exit('psycopg not installed. Run:  .venv/Scripts/pip install "psycopg[binary]"')
+        sys.exit(f'psycopg not installed. Run:  "{sys.executable}" -m pip install "psycopg[binary]"')
     return psycopg.connect(DATABASE_URL)
 
 

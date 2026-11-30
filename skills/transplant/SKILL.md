@@ -12,8 +12,6 @@ Clones a Claude Code session JSONL from one working directory into another, so t
 {{VENV_PYTHON}} {{SCRIPT_DIR}}/session_transplant.py $ARGUMENTS
 ```
 
-**IMPORTANT**: The paths above are placeholders. During install, replace `{{VENV_PYTHON}}` and `{{SCRIPT_DIR}}` with the absolute paths to this repo's venv python and script directory.
-
 ## Arguments
 
 Two positional arguments, in order:
@@ -22,6 +20,14 @@ Two positional arguments, in order:
 2. **Target directory** — absolute path to the working directory where you want the clone to appear in the resume picker
 
 ## Example
+
+macOS/Linux:
+
+```
+/transplant /Users/me/.claude/projects/-Users-me-Projects-old-project/abc123-....jsonl /Users/me/Projects/new-project
+```
+
+Windows:
 
 ```
 /transplant /c/Users/user/.claude/projects/C--Users-user-Desktop-old-project/abc123-....jsonl C:\Users\user\Desktop\new-project

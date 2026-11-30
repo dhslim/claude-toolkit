@@ -103,9 +103,9 @@ This third block is a standalone preference (no hook dependency).
 
 ```
 ## File References
-- Always give the full, complete absolute path for every file or directory you mention — never abbreviate, truncate, or collapse any part with `...`. Write the whole path from the drive root (e.g. `C:\Users\user\Desktop\THINGS\desktop\admin stuff\file.docx`) so the user can ctrl+click to open it.
+- Always give the full, complete absolute path for every file or directory you mention — never abbreviate, truncate, or collapse any part with `...`. Write the whole path from the drive root (e.g. `C:\Users\user\Desktop\THINGS\desktop\admin stuff\file.docx` on Windows, `/Users/me/Documents/admin stuff/file.docx` on macOS) so the user can ctrl+click to open it.
 - Applies everywhere: prose, summaries, tables, code blocks, and bullet lists.
-- Whenever a topic, thread, issue or plan involves a repo, give that repo's full absolute path inline (e.g. `C:\Users\user\Desktop\hanaro-migration`), even when no specific file is named, so the user can jump straight to it. A bare repo name is not enough.
+- Whenever a topic, thread, issue or plan involves a repo, give that repo's full absolute path inline (e.g. `C:\Users\user\Desktop\hanaro-migration` on Windows, `/Users/me/Projects/hanaro-migration` on macOS), even when no specific file is named, so the user can jump straight to it. A bare repo name is not enough.
 ```
 
 ### 8. Add shell aliases
@@ -177,7 +177,15 @@ alias forces xhigh effort, and ultracode now comes from settings.
 Verify with `(Get-Command claude).Definition` (PowerShell) or `type claude`
 (bash/zsh): you should see the proxy wrapper, with no `--effort` flag inside it.
 
-To remove it later: `.venv/Scripts/python.exe install_claude_proxy.py --uninstall`
+To remove it later:
+
+```bash
+# macOS/Linux
+.venv/bin/python install_claude_proxy.py --uninstall
+
+# Windows
+.venv/Scripts/python.exe install_claude_proxy.py --uninstall
+```
 
 ### 10. Install /mgo skill
 
@@ -243,26 +251,50 @@ This enables the `/unbadge` slash command, which removes a session's name to cle
 
 The name lives in three places (session record, transcript, and — for daemon-backed sessions only — job state); missing the third is why the badge reappears. The script refuses to act on a live session, backs up every file it edits, and removes only the two name keys from job state. See `docs/session-badge-removal.html` for the mechanism, and note that the *name* (unlike the badge) is injected into the model's context each turn — if it is merely wrong, `/rename <something-truthful>` is the better fix.
 
-### 15b. Install /basecamp skill
+### 16. Install /basecamp skill
 
 Copy the skill template from this repo to the global skills directory:
 
 1. Create `~/.claude/skills/basecamp/SKILL.md`
-2. Use the template from `skills/basecamp/SKILL.md` in this repo as-is (pure instruction text; it expects the basecamp journal repo at `~/basecamp`)
+2. Use the template from `skills/basecamp/SKILL.md` in this repo (it expects the basecamp journal repo at `~/basecamp`)
+3. Replace `{{VENV_PYTHON}}` with the absolute path to this repo's venv python
+4. Replace `{{SCRIPT_DIR}}` with the absolute path to this repo's directory
 
 This enables `/basecamp [topic]` in any repo: it reads `~/basecamp` (threads, journal, repos, clinics) and briefs the session on what's open, recently decided and risky for that repo. Read-only; basecamp pulls work back in with its own `/catchup`.
 
-### 16. Recommended environment variable
+### 17. Install /discord skill
+
+Install the Node dependencies of the Discord wrapper (requires Node.js), then copy the skill template from this repo to the global skills directory:
+
+1. Run `npm install` inside this repo's `discord-cli/` directory
+2. Create `~/.claude/skills/discord/SKILL.md`
+3. Use the template from `skills/discord/SKILL.md` in this repo
+4. Replace `{{SCRIPT_DIR}}` with the absolute path to this repo's directory
+
+This enables the `/discord <command> [args]` slash command (e.g. `/discord whoami`, `/discord history <channel_id>`), a wrapper around the Discord REST API in `discord-cli/discord-cli.js`. It needs a bot token as `DISCORD_TOKEN=...` in this repo's `.env` (step 3); ask me for it only if I want to use `/discord`, and skip it otherwise.
+
+### 18. Install /quiz-review skill
+
+Copy the skill template from this repo to the global skills directory:
+
+1. Create `~/.claude/skills/quiz-review/SKILL.md`
+2. Use the template from `skills/quiz-review/SKILL.md` in this repo
+3. Replace `{{VENV_PYTHON}}` with the absolute path to this repo's venv python
+4. Replace `{{SCRIPT_DIR}}` with the absolute path to this repo's directory
+
+This enables the `/quiz-review` slash command, which prints today's daily quiz from MongoDB (`quiz_review.py`) and walks through every question with all its choices restated.
+
+### 19. Recommended environment variable
 
 `CLAUDE_CODE_NO_FLICKER=1` is already included in the `env` block of the platform settings templates (`platform/linux/settings.json`, `platform/macos/settings.json`, `platform/windows/settings.json`), so a standard install via step 5 picks it up automatically — no manual step needed. This is the default behavior since Claude Code v2.1.89, but setting it explicitly future-proofs against the default ever flipping. It enables fullscreen rendering and the in-app `Ctrl+O → [` history-dump trick.
 
 See `docs/scrollback.md` in this repo for the full explanation of fullscreen mode, scrollback behavior, and the `Ctrl+Home` / `Ctrl+O` navigation workflow.
 
-### 17. Apply VS Code settings + keybindings
+### 20. Apply VS Code settings + keybindings
 
 This step **applies** recommended VS Code settings and keybindings to the user's local config — it doesn't just document them. Skip this step if Claude Code isn't being used via VS Code's integrated terminal.
 
-**Important:** VS Code stores user settings on the machine where the IDE runs, not on a remote server. If this install is being run via VS Code Remote-SSH, you must run it on the LOCAL machine for these file paths to resolve correctly. If you can't reach the user's local settings file (e.g., you're on the remote side of an SSH session), skip this step and tell the user to run the install locally on their laptop for steps 15a and 15b.
+**Important:** VS Code stores user settings on the machine where the IDE runs, not on a remote server. If this install is being run via VS Code Remote-SSH, you must run it on the LOCAL machine for these file paths to resolve correctly. If you can't reach the user's local settings file (e.g., you're on the remote side of an SSH session), skip this step and tell the user to run the install locally on their laptop for steps 20a and 20b.
 
 #### Locate the two files (OS-dependent)
 
@@ -274,7 +306,7 @@ This step **applies** recommended VS Code settings and keybindings to the user's
 
 If either file doesn't exist, create the parent directory and start from `{}` for settings.json or `[]` for keybindings.json.
 
-#### 15a. Merge into settings.json
+#### 20a. Merge into settings.json
 
 Read the existing settings.json. **Preserve all existing keys that aren't in the list below** — only overwrite the specific keys here. Then write back:
 
@@ -331,7 +363,7 @@ VS Code's settings.json supports JSON-with-comments (JSONC). If the existing fil
 
 **Note:** Even with all these settings, the Copilot/Claude Code secondary sidebar may still appear when opening a **new folder** for the first time — known [VS Code bug #247175](https://github.com/microsoft/vscode/issues/247175). VS Code stores sidebar visibility in per-workspace state, not in settings.json. The user can close it once per workspace with `Cmd+Option+B` (Mac) / `Ctrl+Alt+B` (Windows) and it stays closed.
 
-#### 15b. Merge into keybindings.json
+#### 20b. Merge into keybindings.json
 
 keybindings.json is a JSON array of binding objects, not an object. Read it, then **for each binding below, remove any existing entry with the same `key` AND same `command` before appending** (to avoid duplicates if the install runs again). Then write back.
 
@@ -392,7 +424,7 @@ Bindings to add **only on Windows/Linux**:
 
 After writing both files, tell the user: "VS Code settings + keybindings applied. **Reload the VS Code window** (`Cmd/Ctrl+Shift+P` → 'Developer: Reload Window') for them to take effect."
 
-### 18. Verify
+### 21. Verify
 
 Run sync_conversations.py --scan one more time to confirm everything works.
 

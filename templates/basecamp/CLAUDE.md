@@ -25,7 +25,7 @@ journal and the open threads current while we work.
 - Then give the brief.
 
 ## Catching up
-- Other repos install nothing: basecamp collects. `/catchup` runs at day open, before `/wrap`,
+- Other repos install nothing: basecamp collects. `/catchup` runs at day open, before wrapping a day,
   and whenever I ask what happened elsewhere. It sets `caught_up:` in the day's front matter.
 
 ## Working from here
@@ -40,7 +40,8 @@ journal and the open threads current while we work.
 - Decision made, thing done, thing learned → one line in today's Log, with the time.
 - Thread finished → move it to Done with the date. Waiting on someone → Waiting on others.
 - Commit and push basecamp after each meaningful update (small commits are fine).
-- `/wrap` closes the day: runs `/catchup`, fills gaps in the Log, writes Tomorrow, sets `wrapped:`, pushes.
+- Wrapping the day (when I say so, or when opening the next day): run `/catchup`, fill gaps in the Log,
+  write Tomorrow, set `wrapped:`, commit and push.
 
 ## Files
 - `threads.md`: every open loop. Sections: Active, Waiting on others, Done (last 7 days).

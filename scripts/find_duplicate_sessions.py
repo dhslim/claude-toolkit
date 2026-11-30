@@ -13,8 +13,9 @@ can still hold unique tail messages.
 """
 import sys
 from collections import defaultdict
+from pathlib import Path
 
-sys.path.insert(0, r'C:/Users/user/Desktop/claude-toolkit')
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from _shared import get_db          # noqa: E402
 from bson import json_util          # noqa: E402
 

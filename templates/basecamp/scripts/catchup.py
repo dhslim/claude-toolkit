@@ -28,7 +28,9 @@ HOME = Path.home()
 BASECAMP = Path(__file__).resolve().parents[1]
 IS_WIN = os.name == "nt"
 
-TOOLKIT = HOME / "Desktop" / "claude-toolkit" if IS_WIN else HOME / "Projects" / "claude-toolkit"
+# CLAUDE_TOOLKIT_DIR overrides; otherwise the usual per-OS checkout location.
+TOOLKIT = (Path(os.environ["CLAUDE_TOOLKIT_DIR"]).expanduser() if os.environ.get("CLAUDE_TOOLKIT_DIR")
+           else HOME / "Desktop" / "claude-toolkit" if IS_WIN else HOME / "Projects" / "claude-toolkit")
 TOOLKIT_PY = TOOLKIT / (".venv/Scripts/python.exe" if IS_WIN else ".venv/bin/python")
 
 # Where repos live. Depth 1 under each root, plus depth 2 under Desktop
@@ -145,29 +147,49 @@ def git(repo: Path, *args: str) -> str:
     return r.stdout.strip() if r.returncode == 0 else ""
 
 
+def subdirs(root: Path) -> list[Path]:
+    """Non-hidden subfolders; unreadable ones (macOS privacy, chmod 000) are skipped."""
+    try:
+        children = list(root.iterdir())
+    except OSError:
+        return []
+    out = []
+    for c in children:
+        try:
+            if not c.name.startswith(".") and c.is_dir():
+                out.append(c)
+        except OSError:
+            pass
+    return out
+
+
 def find_repos() -> list[Path]:
     seen, out = set(), []
     def add(p: Path):
-        if (p / ".git").exists() and p.resolve() not in seen:
-            seen.add(p.resolve())
-            out.append(p)
+        try:
+            if (p / ".git").exists() and p.resolve() not in seen:
+                seen.add(p.resolve())
+                out.append(p)
+        except OSError:
+            pass
     for root in REPO_ROOTS:
-        if root.is_dir():
-            add(root)
-            for child in root.iterdir():
-                if child.is_dir() and not child.name.startswith("."):
-                    add(child)
+        add(root)
+        for child in subdirs(root):
+            add(child)
     for root in NESTED_ROOTS:
-        if root.is_dir():
-            for child in root.iterdir():
-                if child.is_dir() and not child.name.startswith("."):
-                    for grand in child.iterdir() if child.is_dir() else []:
-                        try:
-                            if grand.is_dir():
-                                add(grand)
-                        except OSError:
-                            pass
+        for child in subdirs(root):
+            for grand in subdirs(child):
+                add(grand)
     return [p for p in out if p.resolve() != BASECAMP.resolve() and p != HOME]
+
+
+def kst_commit(line: str) -> str:
+    """'<hash> <ISO date> <rest>' -> '<hash> <MM-DD HH:MM> <rest>' in KST, whatever the machine TZ."""
+    try:
+        h, iso, rest = line.split(" ", 2)
+        return f"{h} {datetime.fromisoformat(iso).astimezone(KST):%m-%d %H:%M} {rest}"
+    except ValueError:
+        return line
 
 
 def print_repos(since: datetime, session_projects: set[str]) -> None:
@@ -176,7 +198,8 @@ def print_repos(since: datetime, session_projects: set[str]) -> None:
     since_ts = since.timestamp()
     rows = []
     for repo in find_repos():
-        commits = git(repo, "log", "--all", f"--since={since_iso}", "--format=%h %ad %an: %s", "--date=format:%m-%d %H:%M")
+        log = git(repo, "log", "--all", f"--since={since_iso}", "--format=%h %aI %an: %s")
+        commits = "\n".join(kst_commit(c) for c in log.splitlines())
         status = git(repo, "status", "--porcelain")
         changed_recently = []
         for line in status.splitlines():
@@ -218,10 +241,14 @@ def print_watch(since: datetime) -> None:
     since_ts = since.timestamp()
     any_hit = False
     for d in WATCH:
-        if not d.is_dir():
-            continue
         hits = []
-        for p in d.iterdir():
+        try:
+            if not d.is_dir():
+                continue
+            entries = list(d.iterdir())
+        except OSError:  # unreadable (macOS privacy, permissions): skip
+            continue
+        for p in entries:
             if p.name.startswith(("~$", ".")):
                 continue
             try:

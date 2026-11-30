@@ -12,9 +12,7 @@ Run as a normal foreground command (single request/response, exits cleanly):
 node {{SCRIPT_DIR}}/discord-cli/discord-cli.js $ARGUMENTS
 ```
 
-**IMPORTANT**: The path above is a placeholder — during install replace `{{SCRIPT_DIR}}` with the absolute path to this repo's directory.
-
-`DISCORD_TOKEN` must be set in the environment Claude Code's Bash tool inherits (it lives in the repo's `.env`). It's the bot token from the Discord Developer Portal → Bot → Reset Token.
+`DISCORD_TOKEN` lives in the repo's `.env` (discord-cli.js loads it itself via dotenv). It's the bot token from the Discord Developer Portal → Bot → Reset Token.
 
 If `$ARGUMENTS` is empty, run with no args to print the command list.
 

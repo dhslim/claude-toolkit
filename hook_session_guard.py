@@ -165,16 +165,17 @@ def _find_claude_ancestor():
                 if len(parts) < 2:
                     break
                 ppid, comm = int(parts[0]), parts[1]
-                if ppid <= 1:
-                    break
+                # comm/ppid describe `pid` itself, so on a match `pid` is claude
                 if comm.endswith('/claude') or comm == 'claude':
                     # Get full args
                     args_result = subprocess.run(
-                        ['ps', '-o', 'args=', '-p', str(ppid)],
+                        ['ps', '-o', 'args=', '-p', str(pid)],
                         capture_output=True, text=True, timeout=2,
                     )
                     args = args_result.stdout.strip().split() if args_result.stdout.strip() else []
-                    return ppid, args
+                    return pid, args
+                if ppid <= 1:
+                    break
                 pid = ppid
     except Exception:
         pass

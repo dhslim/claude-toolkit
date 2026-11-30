@@ -6,7 +6,7 @@ argument-hint: "[topic to focus on, e.g. a client or project name]"
 
 # Context from basecamp
 
-basecamp lives at `~/basecamp` (Windows `C:\Users\user\basecamp`, Mac `~/basecamp`). This skill only **reads** it.
+basecamp lives at `~/basecamp` (the `basecamp` folder in your home directory, on any OS). This skill only **reads** it.
 basecamp collects work from other repos itself with its own `/catchup`, so don't write to it from here.
 
 1. `git -C ~/basecamp pull -q`. If that fails, read what's on disk and say it may be stale.
@@ -23,9 +23,8 @@ basecamp collects work from other repos itself with its own `/catchup`, so don't
    the user talks things through in basecamp sessions, and that's where the why, the numbers
    and the exact asks live. Search them, don't load them (a day's session runs to thousands of messages):
    ```
-   <toolkit>/.venv/Scripts/python.exe <toolkit>/skills/basecamp/basecamp_context.py <terms> --days 14
+   {{VENV_PYTHON}} {{SCRIPT_DIR}}/skills/basecamp/basecamp_context.py <terms> --days 14
    ```
-   (`<toolkit>` is the claude-toolkit checkout; on the Mac the interpreter is `.venv/bin/python`.)
    Terms: the repo name plus every clinic, schema and topic word step 3 surfaced, plus `$ARGUMENTS`.
    It prints matching exchanges newest first, capped and redacted. If it finds too much, narrow the terms
    or lower `--max-chars`; if the warehouse is unreachable, say so and continue with the files.

@@ -9,9 +9,11 @@ No filtering, no summarizing, no "readable" trimming: capture raw first,
 analyze after, refine the presentation only once we've seen the real thing.
 
 Usage:
-    .venv/Scripts/python.exe claude_proxy_sniff.py        # :9998
+    .venv/Scripts/python.exe claude_proxy_sniff.py        # :9998 (Windows)
+    .venv/bin/python claude_proxy_sniff.py                # :9998 (macOS / Linux)
     # in a SEPARATE throwaway terminal (use a FRESH chat):
-    #   $env:ANTHROPIC_BASE_URL="http://localhost:9998"; claude
+    #   $env:ANTHROPIC_BASE_URL="http://localhost:9998"; claude     (PowerShell)
+    #   ANTHROPIC_BASE_URL=http://localhost:9998 claude             (zsh / bash)
     #   ...type "hi", wait for the reply...
 """
 import json

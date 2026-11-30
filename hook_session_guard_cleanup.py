@@ -72,7 +72,8 @@ def _find_claude_ancestor() -> Optional[int]:
                 if ppid is None or ppid <= 1:
                     break
                 if name == 'claude.exe':
-                    return ppid
+                    # name describes `pid` itself; match hook_session_guard.py
+                    return pid
                 pid = ppid
         elif Path('/proc/self/stat').exists():
             for _ in range(10):
@@ -99,10 +100,11 @@ def _find_claude_ancestor() -> Optional[int]:
                 if len(parts) < 2:
                     break
                 ppid, comm = int(parts[0]), parts[1]
+                # comm/ppid describe `pid` itself, so on a match `pid` is claude
+                if comm.endswith('/claude') or comm == 'claude':
+                    return pid
                 if ppid <= 1:
                     break
-                if comm.endswith('/claude') or comm == 'claude':
-                    return ppid
                 pid = ppid
     except Exception:
         pass

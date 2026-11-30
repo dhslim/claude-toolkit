@@ -20,7 +20,7 @@ the other repo yesterday; what is still open before I hand this over.
 
 - **`/catchup`** (basecamp only, writes): collects everything since the last checkpoint and turns it into Log lines,
   thread updates and warnings. Run it when opening a day, before wrapping, or whenever you ask what happened elsewhere.
-- **`/basecamp`** (any repo, read-only; installed by INSTALL step 15b): briefs a repo session on what basecamp knows about it.
+- **`/basecamp`** (any repo, read-only; installed by INSTALL step 16): briefs a repo session on what basecamp knows about it.
 - Other repos install nothing. basecamp collects.
 
 ## Layout
@@ -40,7 +40,12 @@ the other repo yesterday; what is still open before I hand this over.
 1. Install this toolkit first (session sync to MongoDB is what `/catchup` reads).
 2. Copy `templates/basecamp/` to `~/basecamp`, `git init`, and push it to a **private** repo.
 3. Edit `scripts/catchup.py`: `REPO_ROOTS` (where your repos live), `WATCH` (folders worth noticing),
-   `DEVICE_NAMES` (hostname to friendly name).
+   `DEVICE_NAMES` (hostname to friendly name, e.g. `DESKTOP-ABC123` and `Your-MacBook.local`), and `TOOLKIT`
+   (this repo's path; defaults to `~/Desktop/claude-toolkit` on Windows and `~/Projects/claude-toolkit` on the
+   Mac, or set the `CLAUDE_TOOLKIT_DIR` environment variable instead of editing it).
+   On the Mac, macOS may block reading Desktop, Documents and Downloads until your terminal app is granted access
+   (System Settings > Privacy & Security > Files and Folders). catchup skips folders it cannot read rather than
+   failing, so a missing repo or watched folder in the digest usually means that permission is off.
 4. In `.claude/skills/catchup/SKILL.md`, replace `<claude-toolkit path>` with this repo's path.
 5. Open Claude Code in `~/basecamp`. It opens the first day itself.
 

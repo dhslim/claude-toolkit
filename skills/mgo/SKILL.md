@@ -12,8 +12,6 @@ argument-hint: <duration> (e.g. 10, 30m, 2h, 1d — default unit is minutes)
 {{VENV_PYTHON}} {{SCRIPT_DIR}}/mongo_recent.py $ARGUMENTS
 ```
 
-**IMPORTANT**: The paths above are placeholders. During install, replace `{{VENV_PYTHON}}` and `{{SCRIPT_DIR}}` with the absolute paths to this repo's venv python and script directory.
-
 The script returns session data from the specified time window across all machines.
 
 ## How to present results

@@ -144,7 +144,8 @@ function claude {{
         # --allow-dangerously-skip-permissions : puts bypassPermissions back in
         #   the shift+tab roster WITHOUT making it the default. Two different
         #   flags -- --dangerously-skip-permissions ENABLES it now, this one
-        #   merely OFFERS it. defaultMode in settings.json stays 'auto'.
+        #   merely OFFERS it. The starting mode is whatever defaultMode in
+        #   settings.json says (platform/*/settings.json: bypassPermissions).
         & $real.Source --allow-dangerously-skip-permissions @args
     }} else {{
         Write-Error "claude binary not found in PATH. Install Claude Code first."
@@ -186,9 +187,13 @@ def get_posix_rc_files() -> list[Path]:
     if (home / ".zshrc").exists():
         files.append(home / ".zshrc")
 
-    # If neither exists, default to bashrc (will create it)
+    # If neither exists, create the rc of the user's shell: zsh is the macOS
+    # default login shell, so a fresh Mac must not get a .bashrc nobody sources
     if not files:
-        files.append(home / ".bashrc")
+        if platform.system() == "Darwin" or os.environ.get("SHELL", "").endswith("zsh"):
+            files.append(home / ".zshrc")
+        else:
+            files.append(home / ".bashrc")
 
     return files
 
@@ -272,7 +277,9 @@ def preflight_check_deps() -> None:
         print(file=sys.stderr)
         print("Fix:", file=sys.stderr)
         print(f'  cd "{_ROOT}" && python -m venv .venv', file=sys.stderr)
-        print(f'  .venv/Scripts/python.exe -m pip install -r "{req_path}"', file=sys.stderr)
+        venv_py = (r".venv\Scripts\python.exe" if platform.system() == "Windows"
+                   else ".venv/bin/python")
+        print(f'  {venv_py} -m pip install -r "{req_path}"', file=sys.stderr)
         sys.exit(1)
 
     probe = subprocess.run(

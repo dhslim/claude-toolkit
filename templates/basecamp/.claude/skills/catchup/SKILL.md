@@ -1,6 +1,6 @@
 ---
 name: catchup
-description: Bring basecamp up to date with work done elsewhere — Claude sessions in other repos (both machines), repo commits and changes, new fix runs, reports and chat downloads — since the last catch-up. Use when opening a day, before /wrap, or when the user asks what happened in other repos or sessions.
+description: Bring basecamp up to date with work done elsewhere — Claude sessions in other repos (both machines), repo commits and changes, new fix runs, reports and chat downloads — since the last catch-up. Use when opening a day, before wrapping a day, or when the user asks what happened in other repos or sessions.
 argument-hint: "[--since 2026-01-01T18:00+09:00]"
 ---
 
